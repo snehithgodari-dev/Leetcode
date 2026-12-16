@@ -3,12 +3,9 @@ class Solution:
         unique_nums = set(nums)
         max_seq = []
         
-        for i in range(len(unique_nums)):
+        for _ in range(min(3, len(unique_nums))):
             curr_max = max(unique_nums)
             max_seq.append(curr_max)
             unique_nums.remove(curr_max)
             
-        if len(max_seq) >= 3:
-            return max_seq[2]
-        else:
-            return max(max_seq)
+        return max_seq[2] if len(max_seq) == 3 else max_seq[0]
